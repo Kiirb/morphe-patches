@@ -57,6 +57,6 @@ Goal: send images, GIFs and videos from X to a chosen Google Drive folder with a
 
 ## Needed before coding
 
-- [ ] Phase 1 Google Cloud setup → client ID + secret
+- [x] Phase 1 Google Cloud setup → client ID + secret (2026-12-03)
 - [ ] X `12.46.1-prod.01` `.apkm` in `apks/`
 - [ ] jadx in `tools/` (for Phase 4)

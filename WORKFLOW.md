@@ -63,3 +63,16 @@ add both as sources in Morphe Manager. Morphe Manager can also load a local `.mp
 - Good, small examples to study: `newx/timeline/HideWhoToFollowPatch.kt`, `HideDiscoverMorePatch.kt`,
   `HideNewPostPillPatch.kt`, `TimelineFilterPatch.kt`.
 - Piko is GPLv3. If you copy code from it, your repo must stay GPLv3 (the template already is).
+
+## Google OAuth client (Save to Drive)
+
+"Save to Drive" needs a Google OAuth client (type "TVs and Limited Input devices", scope `drive.file`).
+It is baked into the patches at build time and never committed:
+
+- **Locally:** put the downloaded client JSON at `secrets/google-oauth.json` (gitignored).
+- **CI:** repository secrets `GOOGLE_OAUTH_CLIENT_ID` and `GOOGLE_OAUTH_CLIENT_SECRET`
+  (Settings → Secrets and variables → Actions), passed to the build in `release.yml`.
+
+Without them the build still works, but applying "Save to Drive" fails with an error.
+
+Debugging on the phone: `adb logcat -s KirbDrive`.
