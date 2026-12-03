@@ -14,7 +14,7 @@ group = "app.kiirb"
 
 patches {
     about {
-        name = "Kiirb Patches"
+        name = "Kirb"
         description = "Personal Morphe patches for X (Twitter)"
         source = "git@github.com:Kiirb/morphe-patches.git"
         author = "Kiirb"
