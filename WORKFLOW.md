@@ -23,7 +23,7 @@ apks/        # (gitignored) original X .apkm files
 2. **Tools** (into `tools/`):
    - Morphe CLI: https://github.com/MorpheApp/morphe-desktop/releases (`morphe-desktop-*-all.jar`)
    - jadx (decompiler): https://github.com/skylot/jadx/releases (`jadx-*.zip`, run `bin/jadx-gui`)
-3. **Original APK:** X `12.46.1-prod.01` as **.apkm** from APKMirror, into `apks/`. Don't unsplit it.
+3. **Original APK:** X `12.48.1-prod.01` (or `12.46.1-prod.01`) as **.apkm** from APKMirror, into `apks/`. Don't unsplit it.
 
 ## Build and patch
 
@@ -32,8 +32,8 @@ apks/        # (gitignored) original X .apkm files
 java -jar tools/morphe-desktop-*-all.jar list-patches --patches patches/build/libs/patches-*.mpp
 java -jar tools/morphe-desktop-*-all.jar patch \
   --patches patches/build/libs/patches-*.mpp \
-  -e "Show patched toast" \
-  --out apks/x-patched.apk apks/x-12.46.1.apkm --install
+  -e "Save to Drive" \
+  --out apks/x-patched.apk apks/x-12.48.1.apkm --install
 ```
 
 To use your patches together with Piko, pass both bundles (`--patches piko.mpp --patches yours.mpp`), or
