@@ -23,7 +23,7 @@ apks/        # (gitignored) original X .apkm files
 2. **Tools** (into `tools/`):
    - Morphe CLI: https://github.com/MorpheApp/morphe-desktop/releases (`morphe-desktop-*-all.jar`)
    - jadx (decompiler): https://github.com/skylot/jadx/releases (`jadx-*.zip`, run `bin/jadx-gui`)
-3. **Original APK:** X `12.46.1-prod.01` as **.apkm** from APKMirror, into `apks/`. Don't unsplit it.
+3. **Original APK:** X `12.48.1-prod.01` (or `12.46.1-prod.01`) as **.apkm** from APKMirror, into `apks/`. Don't unsplit it.
 
 ## Build and patch
 
@@ -32,8 +32,8 @@ apks/        # (gitignored) original X .apkm files
 java -jar tools/morphe-desktop-*-all.jar list-patches --patches patches/build/libs/patches-*.mpp
 java -jar tools/morphe-desktop-*-all.jar patch \
   --patches patches/build/libs/patches-*.mpp \
-  -e "Show patched toast" \
-  --out apks/x-patched.apk apks/x-12.46.1.apkm --install
+  -e "Save to Drive" \
+  --out apks/x-patched.apk apks/x-12.48.1.apkm --install
 ```
 
 To use your patches together with Piko, pass both bundles (`--patches piko.mpp --patches yours.mpp`), or
@@ -63,3 +63,16 @@ add both as sources in Morphe Manager. Morphe Manager can also load a local `.mp
 - Good, small examples to study: `newx/timeline/HideWhoToFollowPatch.kt`, `HideDiscoverMorePatch.kt`,
   `HideNewPostPillPatch.kt`, `TimelineFilterPatch.kt`.
 - Piko is GPLv3. If you copy code from it, your repo must stay GPLv3 (the template already is).
+
+## Google OAuth client (Save to Drive)
+
+"Save to Drive" needs a Google OAuth client (type "TVs and Limited Input devices", scope `drive.file`).
+It is baked into the patches at build time and never committed:
+
+- **Locally:** put the downloaded client JSON at `secrets/google-oauth.json` (gitignored).
+- **CI:** repository secrets `GOOGLE_OAUTH_CLIENT_ID` and `GOOGLE_OAUTH_CLIENT_SECRET`
+  (Settings → Secrets and variables → Actions), passed to the build in `release.yml`.
+
+Without them the build still works, but applying "Save to Drive" fails with an error.
+
+Debugging on the phone: `adb logcat -s KirbDrive`.
